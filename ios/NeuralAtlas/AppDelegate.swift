@@ -22,6 +22,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     reactNativeFactory = factory
 
     window = UIWindow(frame: UIScreen.main.bounds)
+    // Match the launch screen / hero so there is no white flash before JS paints.
+    window?.backgroundColor = UIColor(red: 74 / 255, green: 46 / 255, blue: 1, alpha: 1)
 
     factory.startReactNative(
       withModuleName: "NeuralAtlas",
