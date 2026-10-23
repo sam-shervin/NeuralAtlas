@@ -1,5 +1,5 @@
 export { colors, palette } from './colors';
-export { fonts, type } from './typography';
+export { fonts, serifLine, type } from './typography';
 
 export const space = {
   xxs: 4,

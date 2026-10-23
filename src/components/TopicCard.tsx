@@ -8,7 +8,7 @@ import Animated, {
   useSharedValue,
 } from 'react-native-reanimated';
 import type { Topic } from '@/data/topics';
-import { colors, fonts, radius, type } from '@/theme';
+import { colors, fonts, radius, serifLine, type } from '@/theme';
 import { Icon } from './Icon';
 import { PressableScale } from './PressableScale';
 import { TopicGlyph } from './TopicGlyph';
@@ -121,7 +121,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  index: { fontFamily: fonts.serifItalic, fontSize: 34, lineHeight: 36 },
+  index: {
+    fontFamily: fonts.serifItalic,
+    fontSize: 34,
+    lineHeight: serifLine(34),
+  },
   meta: { flexDirection: 'row', gap: 6 },
   chip: {
     flexDirection: 'row',
@@ -136,7 +140,11 @@ const styles = StyleSheet.create({
   body: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   text: { flex: 1, gap: 4 },
   title: { ...type.title, color: colors.text },
-  kicker: { fontFamily: fonts.serifItalic, fontSize: 18, lineHeight: 22 },
+  kicker: {
+    fontFamily: fonts.serifItalic,
+    fontSize: 18,
+    lineHeight: serifLine(18),
+  },
   summary: { ...type.callout, color: colors.textSecondary, marginTop: 6 },
   footer: {
     flexDirection: 'row',

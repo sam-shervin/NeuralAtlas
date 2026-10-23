@@ -16,7 +16,15 @@ import { TOPICS, topicById } from '@/data/topics';
 import { useScrollStatusBar } from '@/hooks/useScrollStatusBar';
 import type { ScreenProps } from '@/navigation/types';
 import { SIMULATIONS } from '@/simulations';
-import { colors, fonts, palette, radius, shadow, type } from '@/theme';
+import {
+  colors,
+  fonts,
+  palette,
+  radius,
+  serifLine,
+  shadow,
+  type,
+} from '@/theme';
 
 const PAGE = 20;
 const CARD_PAD = 16;
@@ -283,7 +291,7 @@ const styles = StyleSheet.create({
     top: 40,
     fontFamily: fonts.serifItalic,
     fontSize: 260,
-    lineHeight: 280,
+    lineHeight: serifLine(260),
     color: 'rgba(255,255,255,0.1)',
   },
   heroTop: {
@@ -308,7 +316,7 @@ const styles = StyleSheet.create({
   title: {
     ...type.display,
     fontSize: 56,
-    lineHeight: 56,
+    lineHeight: serifLine(56),
     color: colors.surface,
     marginTop: 4,
   },
@@ -350,7 +358,7 @@ const styles = StyleSheet.create({
   formulaExpr: {
     fontFamily: fonts.serifItalic,
     fontSize: 30,
-    lineHeight: 36,
+    lineHeight: serifLine(30),
     color: palette.lime,
   },
   formulaLegend: { gap: 8 },
@@ -368,7 +376,7 @@ const styles = StyleSheet.create({
   noteIndex: {
     fontFamily: fonts.serifItalic,
     fontSize: 28,
-    lineHeight: 30,
+    lineHeight: serifLine(28),
     width: 36,
   },
   noteBody: { flex: 1, gap: 6 },
@@ -403,7 +411,7 @@ const styles = StyleSheet.create({
   nextTitle: {
     ...type.display,
     fontSize: 44,
-    lineHeight: 46,
+    lineHeight: serifLine(44),
     color: colors.surface,
   },
   nextRow: {

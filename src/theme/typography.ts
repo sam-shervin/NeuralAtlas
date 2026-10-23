@@ -9,25 +9,32 @@ export const fonts = {
   bold: 'Inter-Bold',
 } as const;
 
+/**
+ * Instrument Serif's natural line box is 1.3em with ascenders up to 0.99em.
+ * iOS trims a too-small lineHeight from the *top*, so anything under ~1.15em
+ * clips the tops of capitals and ascenders. 1.2em is the safe minimum.
+ */
+export const serifLine = (size: number) => Math.round(size * 1.2);
+
 const tabular: TextStyle['fontVariant'] = ['tabular-nums'];
 
 export const type = {
   display: {
     fontFamily: fonts.serif,
     fontSize: 52,
-    lineHeight: 54,
+    lineHeight: serifLine(52),
     letterSpacing: -1.2,
   },
   displayItalic: {
     fontFamily: fonts.serifItalic,
     fontSize: 52,
-    lineHeight: 54,
+    lineHeight: serifLine(52),
     letterSpacing: -1.2,
   },
   title: {
     fontFamily: fonts.serif,
     fontSize: 34,
-    lineHeight: 38,
+    lineHeight: serifLine(34),
     letterSpacing: -0.6,
   },
   heading: {
@@ -76,7 +83,7 @@ export const type = {
   bigNumber: {
     fontFamily: fonts.serif,
     fontSize: 44,
-    lineHeight: 46,
+    lineHeight: serifLine(44),
     letterSpacing: -1,
     fontVariant: tabular,
   },

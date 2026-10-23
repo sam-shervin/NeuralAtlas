@@ -9,7 +9,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import Svg, { Line } from 'react-native-svg';
-import { colors, palette, type } from '@/theme';
+import { colors, palette, serifLine, type } from '@/theme';
 
 const AnimatedLine = Animated.createAnimatedComponent(Line);
 
@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
   value: {
     ...type.bigNumber,
     fontSize: 34,
-    lineHeight: 36,
+    lineHeight: serifLine(34),
     color: colors.text,
   },
   pct: { fontSize: 18 },

@@ -8,7 +8,7 @@ import Animated, {
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
-import { colors, fonts } from '@/theme';
+import { colors, fonts, serifLine } from '@/theme';
 import { Icon } from './Icon';
 
 type Props = {
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   text: {
     fontFamily: fonts.serifItalic,
     fontSize: 26,
-    lineHeight: 30,
+    lineHeight: serifLine(26),
     letterSpacing: -0.4,
   },
 });

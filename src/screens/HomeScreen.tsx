@@ -24,7 +24,16 @@ import { TopicCard } from '@/components/TopicCard';
 import { TOPICS } from '@/data/topics';
 import { useScrollStatusBar } from '@/hooks/useScrollStatusBar';
 import type { ScreenProps } from '@/navigation/types';
-import { colors, fonts, palette, radius, shadow, space, type } from '@/theme';
+import {
+  colors,
+  fonts,
+  palette,
+  radius,
+  serifLine,
+  shadow,
+  space,
+  type,
+} from '@/theme';
 
 const PAGE = 20;
 const COURSE_PROGRESS = 0.42;
@@ -391,7 +400,9 @@ const styles = StyleSheet.create({
   headlineText: {
     ...type.display,
     fontSize: 58,
-    lineHeight: 58,
+    lineHeight: serifLine(58),
+    // Pull stacked lines together without shrinking each line box.
+    marginBottom: -12,
     color: colors.textOnBrand,
   },
   headlineAccent: { fontFamily: fonts.serifItalic, color: palette.lime },
@@ -493,7 +504,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     ...type.display,
     fontSize: 44,
-    lineHeight: 46,
+    lineHeight: serifLine(44),
     color: colors.text,
   },
   sectionTitleItalic: { fontFamily: fonts.serifItalic, color: colors.brand },
@@ -502,7 +513,7 @@ const styles = StyleSheet.create({
   footerBig: {
     ...type.display,
     fontSize: 64,
-    lineHeight: 64,
+    lineHeight: serifLine(64),
     color: colors.text,
   },
   footerItalic: { fontFamily: fonts.serifItalic, color: colors.brand },
