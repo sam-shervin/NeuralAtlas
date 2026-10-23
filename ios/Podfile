@@ -30,5 +30,15 @@ target 'NeuralAtlas' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # fmt 11 fails to compile under Xcode 26's clang (consteval error) when
+    # built as C++20. Same workaround as tpp-mobile-rn.
+    installer.pods_project.targets.each do |target|
+      if target.name == 'fmt'
+        target.build_configurations.each do |config|
+          config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17'
+        end
+      end
+    end
   end
 end
