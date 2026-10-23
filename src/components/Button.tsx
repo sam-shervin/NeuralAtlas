@@ -34,9 +34,7 @@ export function Button({
       style={[
         styles.base,
         compact && styles.compact,
-        solid
-          ? { backgroundColor: tint }
-          : { backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1 },
+        solid ? { backgroundColor: tint } : styles.ghost,
       ]}
     >
       <View style={styles.inner}>
@@ -71,7 +69,11 @@ export function IconButton({
       pressedScale={0.88}
       style={[styles.icon, glass ? styles.iconGlass : styles.iconPlain]}
     >
-      <Icon name={icon} size={20} color={glass ? colors.surface : colors.text} />
+      <Icon
+        name={icon}
+        size={20}
+        color={glass ? colors.surface : colors.text}
+      />
     </PressableScale>
   );
 }
@@ -84,6 +86,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   compact: { height: 40, paddingHorizontal: 16 },
+  ghost: {
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
+    borderWidth: 1,
+  },
   inner: {
     flexDirection: 'row',
     alignItems: 'center',

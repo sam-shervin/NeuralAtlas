@@ -1,3 +1,4 @@
+/* eslint-disable no-bitwise */
 /** Deterministic PRNG so simulations are reproducible between runs. */
 export function mulberry32(seed: number) {
   let a = seed >>> 0;
@@ -9,6 +10,7 @@ export function mulberry32(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+/* eslint-enable no-bitwise */
 
 /** Standard normal sample (Box–Muller). */
 export function gaussian(rand: () => number) {
@@ -34,7 +36,12 @@ export type ActivationName = 'relu' | 'sigmoid' | 'tanh' | 'leaky' | 'gelu';
 
 export const activations: Record<
   ActivationName,
-  { label: string; f: (x: number) => number; df: (x: number) => number; formula: string }
+  {
+    label: string;
+    f: (x: number) => number;
+    df: (x: number) => number;
+    formula: string;
+  }
 > = {
   relu: {
     label: 'ReLU',
@@ -66,12 +73,16 @@ export const activations: Record<
   gelu: {
     label: 'GELU',
     f: x =>
-      0.5 * x * (1 + Math.tanh(Math.sqrt(2 / Math.PI) * (x + 0.044715 * x ** 3))),
+      0.5 *
+      x *
+      (1 + Math.tanh(Math.sqrt(2 / Math.PI) * (x + 0.044715 * x ** 3))),
     df: x => {
       const k = Math.sqrt(2 / Math.PI);
       const u = k * (x + 0.044715 * x ** 3);
       const t = Math.tanh(u);
-      return 0.5 * (1 + t) + 0.5 * x * (1 - t * t) * k * (1 + 3 * 0.044715 * x * x);
+      return (
+        0.5 * (1 + t) + 0.5 * x * (1 - t * t) * k * (1 + 3 * 0.044715 * x * x)
+      );
     },
     formula: 'GELU(x) = x · Φ(x)',
   },

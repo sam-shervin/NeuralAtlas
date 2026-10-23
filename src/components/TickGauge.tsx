@@ -98,7 +98,12 @@ export function TickGauge({
 
 const styles = StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center' },
-  value: { ...type.bigNumber, fontSize: 34, lineHeight: 36, color: colors.text },
+  value: {
+    ...type.bigNumber,
+    fontSize: 34,
+    lineHeight: 36,
+    color: colors.text,
+  },
   pct: { fontSize: 18 },
   label: { ...type.caption, color: colors.textTertiary },
 });

@@ -105,8 +105,12 @@ export function Slider({
           }}
         >
           <View style={styles.track} />
-          <Animated.View style={[styles.fill, { backgroundColor: tint }, fill]} />
-          <Animated.View style={[styles.halo, { backgroundColor: tint }, halo]} />
+          <Animated.View
+            style={[styles.fill, { backgroundColor: tint }, fill]}
+          />
+          <Animated.View
+            style={[styles.halo, { backgroundColor: tint }, halo]}
+          />
           <Animated.View style={[styles.knob, { borderColor: tint }, knob]} />
         </View>
       </GestureDetector>

@@ -56,7 +56,11 @@ export const TOPICS: Topic[] = [
     formula: {
       label: 'Perceptron output',
       expr: 'ŷ = step(w₁x₁ + w₂x₂ + b)',
-      legend: ['w — how much each input matters', 'b — shifts the boundary', 'step — fires 1 if the sum ≥ 0'],
+      legend: [
+        'w — how much each input matters',
+        'b — shifts the boundary',
+        'step — fires 1 if the sum ≥ 0',
+      ],
     },
     sections: [
       {
@@ -84,9 +88,15 @@ export const TOPICS: Topic[] = [
     quiz: [
       {
         question: 'What does increasing the bias b do to the decision line?',
-        options: ['Rotates it', 'Shifts it without rotating', 'Makes it curved', 'Nothing'],
+        options: [
+          'Rotates it',
+          'Shifts it without rotating',
+          'Makes it curved',
+          'Nothing',
+        ],
         answer: 1,
-        explain: 'The bias changes the intercept only, so the line slides parallel to itself.',
+        explain:
+          'The bias changes the intercept only, so the line slides parallel to itself.',
       },
       {
         question: 'Why can a single perceptron not learn XOR?',
@@ -97,7 +107,8 @@ export const TOPICS: Topic[] = [
           'XOR has negative inputs',
         ],
         answer: 2,
-        explain: 'No single straight line splits XOR’s classes; you need at least two lines (a hidden layer).',
+        explain:
+          'No single straight line splits XOR’s classes; you need at least two lines (a hidden layer).',
       },
     ],
   },
@@ -113,11 +124,16 @@ export const TOPICS: Topic[] = [
     minutes: 5,
     level: 'Foundations',
     simTitle: 'Probe the curve',
-    simHint: 'Switch functions to watch the curve morph. Drag the probe to read f(x) and its slope f′(x).',
+    simHint:
+      'Switch functions to watch the curve morph. Drag the probe to read f(x) and its slope f′(x).',
     formula: {
       label: 'Rectified Linear Unit',
       expr: 'ReLU(x) = max(0, x)',
-      legend: ['Zero for negatives', 'Identity for positives', 'Gradient is 0 or 1'],
+      legend: [
+        'Zero for negatives',
+        'Identity for positives',
+        'Gradient is 0 or 1',
+      ],
     },
     sections: [
       {
@@ -147,11 +163,18 @@ export const TOPICS: Topic[] = [
         question: 'What is the derivative of sigmoid at x = 0?',
         options: ['0', '0.25', '0.5', '1'],
         answer: 1,
-        explain: 'σ′(x) = σ(x)(1 − σ(x)) = 0.5 × 0.5 = 0.25 — its maximum value.',
+        explain:
+          'σ′(x) = σ(x)(1 − σ(x)) = 0.5 × 0.5 = 0.25 — its maximum value.',
       },
       {
-        question: 'A network with 10 linear layers and no activations is equivalent to…',
-        options: ['A 10-layer MLP', 'A single linear layer', 'A convolutional net', 'A decision tree'],
+        question:
+          'A network with 10 linear layers and no activations is equivalent to…',
+        options: [
+          'A 10-layer MLP',
+          'A single linear layer',
+          'A convolutional net',
+          'A decision tree',
+        ],
         answer: 1,
         explain: 'Composing linear maps yields one linear map.',
       },
@@ -169,11 +192,16 @@ export const TOPICS: Topic[] = [
     minutes: 7,
     level: 'Core',
     simTitle: 'Fire the network',
-    simHint: 'Set the inputs, then Propagate. Watch each layer light up as activations flow left to right.',
+    simHint:
+      'Set the inputs, then Propagate. Watch each layer light up as activations flow left to right.',
     formula: {
       label: 'One layer, vectorised',
       expr: 'a⁽ˡ⁾ = f(W⁽ˡ⁾ a⁽ˡ⁻¹⁾ + b⁽ˡ⁾)',
-      legend: ['W — weight matrix of layer l', 'a — activations (layer outputs)', 'f — activation function'],
+      legend: [
+        'W — weight matrix of layer l',
+        'a — activations (layer outputs)',
+        'f — activation function',
+      ],
     },
     sections: [
       {
@@ -199,13 +227,20 @@ export const TOPICS: Topic[] = [
         question: 'A layer maps 4 inputs to 3 outputs. What is the shape of W?',
         options: ['4 × 3', '3 × 4', '4 × 4', '3 × 3'],
         answer: 1,
-        explain: 'W has one row per output unit and one column per input: 3 × 4.',
+        explain:
+          'W has one row per output unit and one column per input: 3 × 4.',
       },
       {
         question: 'Softmax outputs always…',
-        options: ['Are between −1 and 1', 'Sum to 1', 'Are integers', 'Equal the logits'],
+        options: [
+          'Are between −1 and 1',
+          'Sum to 1',
+          'Are integers',
+          'Equal the logits',
+        ],
         answer: 1,
-        explain: 'Softmax normalises exponentiated scores so they form a probability distribution.',
+        explain:
+          'Softmax normalises exponentiated scores so they form a probability distribution.',
       },
     ],
   },
@@ -221,11 +256,16 @@ export const TOPICS: Topic[] = [
     minutes: 9,
     level: 'Core',
     simTitle: 'Step through the graph',
-    simHint: 'Tap Step to run the forward pass node by node, then the backward pass. Then Update to apply gradient descent.',
+    simHint:
+      'Tap Step to run the forward pass node by node, then the backward pass. Then Update to apply gradient descent.',
     formula: {
       label: 'Chain rule',
       expr: '∂L/∂w = ∂L/∂ŷ · ∂ŷ/∂z · ∂z/∂w',
-      legend: ['Multiply local derivatives', 'along the path from loss to weight', 'reuse shared terms — that is backprop'],
+      legend: [
+        'Multiply local derivatives',
+        'along the path from loss to weight',
+        'reuse shared terms — that is backprop',
+      ],
     },
     sections: [
       {
@@ -253,12 +293,18 @@ export const TOPICS: Topic[] = [
     quiz: [
       {
         question: 'Where does the backward pass start?',
-        options: ['At the inputs', 'At the loss, with gradient 1', 'At a random layer', 'At the biases'],
+        options: [
+          'At the inputs',
+          'At the loss, with gradient 1',
+          'At a random layer',
+          'At the biases',
+        ],
         answer: 1,
         explain: '∂L/∂L = 1 seeds the backward sweep.',
       },
       {
-        question: 'Why does sigmoid make deep nets prone to vanishing gradients?',
+        question:
+          'Why does sigmoid make deep nets prone to vanishing gradients?',
         options: [
           'It is not differentiable',
           'Its derivative is at most 0.25',
@@ -266,7 +312,8 @@ export const TOPICS: Topic[] = [
           'It is too slow to compute',
         ],
         answer: 1,
-        explain: 'Multiplying many factors ≤ 0.25 shrinks the gradient exponentially with depth.',
+        explain:
+          'Multiplying many factors ≤ 0.25 shrinks the gradient exponentially with depth.',
       },
     ],
   },
@@ -282,11 +329,16 @@ export const TOPICS: Topic[] = [
     minutes: 6,
     level: 'Core',
     simTitle: 'Roll the ball',
-    simHint: 'Pick a learning rate and press Play. Too small crawls, too big overshoots. Momentum can roll out of shallow dips.',
+    simHint:
+      'Pick a learning rate and press Play. Too small crawls, too big overshoots. Momentum can roll out of shallow dips.',
     formula: {
       label: 'Update rule',
       expr: 'w ← w − η · ∇L(w)',
-      legend: ['η — learning rate (step size)', '∇L — slope of the loss', 'minus — always step downhill'],
+      legend: [
+        'η — learning rate (step size)',
+        '∇L — slope of the loss',
+        'minus — always step downhill',
+      ],
     },
     sections: [
       {
@@ -314,15 +366,27 @@ export const TOPICS: Topic[] = [
     quiz: [
       {
         question: 'Your loss oscillates wildly and grows. Most likely fix?',
-        options: ['Raise the learning rate', 'Lower the learning rate', 'Add more layers', 'Remove the bias'],
+        options: [
+          'Raise the learning rate',
+          'Lower the learning rate',
+          'Add more layers',
+          'Remove the bias',
+        ],
         answer: 1,
-        explain: 'Growing, oscillating loss is the signature of steps that overshoot the minimum.',
+        explain:
+          'Growing, oscillating loss is the signature of steps that overshoot the minimum.',
       },
       {
         question: 'What does momentum accumulate?',
-        options: ['Losses', 'A running velocity of gradients', 'The weights’ squares', 'Training data'],
+        options: [
+          'Losses',
+          'A running velocity of gradients',
+          'The weights’ squares',
+          'Training data',
+        ],
         answer: 1,
-        explain: 'v ← βv + ∇L: past gradients keep pushing in a consistent direction.',
+        explain:
+          'v ← βv + ∇L: past gradients keep pushing in a consistent direction.',
       },
     ],
   },
@@ -338,11 +402,16 @@ export const TOPICS: Topic[] = [
     minutes: 10,
     level: 'Advanced',
     simTitle: 'Train a real network',
-    simHint: 'Pick a dataset and a hidden-layer width, then Train. The heat-map is the network’s live prediction everywhere in the plane.',
+    simHint:
+      'Pick a dataset and a hidden-layer width, then Train. The heat-map is the network’s live prediction everywhere in the plane.',
     formula: {
       label: 'Binary cross-entropy',
       expr: 'L = −[y log ŷ + (1 − y) log(1 − ŷ)]',
-      legend: ['y — true label (0 or 1)', 'ŷ — predicted probability', 'confidently wrong ⇒ huge loss'],
+      legend: [
+        'y — true label (0 or 1)',
+        'ŷ — predicted probability',
+        'confidently wrong ⇒ huge loss',
+      ],
     },
     sections: [
       {
@@ -368,13 +437,21 @@ export const TOPICS: Topic[] = [
         question: 'Which dataset is hardest for a network with 2 hidden units?',
         options: ['Linear', 'Circle', 'Spiral', 'They are equally hard'],
         answer: 2,
-        explain: 'Interleaved spirals need many folds of the plane — far more than two units provide.',
+        explain:
+          'Interleaved spirals need many folds of the plane — far more than two units provide.',
       },
       {
-        question: 'Training loss keeps falling but test accuracy drops. This is…',
-        options: ['Underfitting', 'Overfitting', 'Vanishing gradients', 'A bug in softmax'],
+        question:
+          'Training loss keeps falling but test accuracy drops. This is…',
+        options: [
+          'Underfitting',
+          'Overfitting',
+          'Vanishing gradients',
+          'A bug in softmax',
+        ],
         answer: 1,
-        explain: 'The model is memorising the training set at the expense of generalisation.',
+        explain:
+          'The model is memorising the training set at the expense of generalisation.',
       },
     ],
   },
@@ -390,11 +467,16 @@ export const TOPICS: Topic[] = [
     minutes: 8,
     level: 'Advanced',
     simTitle: 'Slide the kernel',
-    simHint: 'Choose a kernel and press Play to sweep it across the image. Tap any output cell to see the window that produced it.',
+    simHint:
+      'Choose a kernel and press Play to sweep it across the image. Tap any output cell to see the window that produced it.',
     formula: {
       label: '2-D convolution',
       expr: 'y[i,j] = Σₘ Σₙ x[i+m, j+n] · k[m,n]',
-      legend: ['x — input image', 'k — small learned kernel', 'y — feature map'],
+      legend: [
+        'x — input image',
+        'k — small learned kernel',
+        'y — feature map',
+      ],
     },
     sections: [
       {
@@ -417,16 +499,23 @@ export const TOPICS: Topic[] = [
     ],
     quiz: [
       {
-        question: 'A 10×10 image convolved with a 3×3 kernel (no padding, stride 1) gives…',
+        question:
+          'A 10×10 image convolved with a 3×3 kernel (no padding, stride 1) gives…',
         options: ['10×10', '8×8', '7×7', '3×3'],
         answer: 1,
         explain: 'Output size = 10 − 3 + 1 = 8 in each dimension.',
       },
       {
         question: 'The main benefit of weight sharing is…',
-        options: ['Fewer parameters and translation equivariance', 'Faster softmax', 'No need for training', 'Bigger images'],
+        options: [
+          'Fewer parameters and translation equivariance',
+          'Faster softmax',
+          'No need for training',
+          'Bigger images',
+        ],
         answer: 0,
-        explain: 'The same detector works everywhere, with a fraction of the parameters.',
+        explain:
+          'The same detector works everywhere, with a fraction of the parameters.',
       },
     ],
   },
@@ -442,11 +531,16 @@ export const TOPICS: Topic[] = [
     minutes: 9,
     level: 'Advanced',
     simTitle: 'Who is “it”?',
-    simHint: 'Tap a word to see where it attends. Lower the temperature to sharpen the softmax; raise it to spread attention out.',
+    simHint:
+      'Tap a word to see where it attends. Lower the temperature to sharpen the softmax; raise it to spread attention out.',
     formula: {
       label: 'Scaled dot-product attention',
       expr: 'Attn(Q,K,V) = softmax(QKᵀ / √d) · V',
-      legend: ['Q — what I am looking for', 'K — what I contain', 'V — what I pass on'],
+      legend: [
+        'Q — what I am looking for',
+        'K — what I contain',
+        'V — what I pass on',
+      ],
     },
     sections: [
       {
@@ -481,13 +575,15 @@ export const TOPICS: Topic[] = [
           'To remove the bias',
         ],
         answer: 1,
-        explain: 'Large dot products push softmax into near one-hot regions with tiny gradients.',
+        explain:
+          'Large dot products push softmax into near one-hot regions with tiny gradients.',
       },
       {
         question: 'Attention weights for a single query…',
         options: ['Sum to 1', 'Are all equal', 'Are binary', 'Can be negative'],
         answer: 0,
-        explain: 'They come from a softmax, so they form a probability distribution.',
+        explain:
+          'They come from a softmax, so they form a probability distribution.',
       },
     ],
   },

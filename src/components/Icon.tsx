@@ -61,7 +61,10 @@ export function Icon({ name, size = 20, color = '#0C0B14' }: Props) {
         </>
       )}
       {name === 'layers' && (
-        <Path d="M12 4l8.5 4.5L12 13 3.5 8.5 12 4zM3.5 13L12 17.5 20.5 13" {...stroke} />
+        <Path
+          d="M12 4l8.5 4.5L12 13 3.5 8.5 12 4zM3.5 13L12 17.5 20.5 13"
+          {...stroke}
+        />
       )}
     </Svg>
   );

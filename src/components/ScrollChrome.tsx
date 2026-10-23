@@ -71,10 +71,7 @@ export function ScrollChrome({
         pointerEvents="none"
         style={[StyleSheet.absoluteFill, styles.backdrop, backdrop]}
       />
-      <Animated.View
-        pointerEvents="none"
-        style={[styles.hairline, hairline]}
-      />
+      <Animated.View pointerEvents="none" style={[styles.hairline, hairline]} />
       <Animated.View
         pointerEvents="box-none"
         style={[styles.row, { marginTop: insets.top }, row]}

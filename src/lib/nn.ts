@@ -14,7 +14,11 @@ export function makeDataset(name: DatasetName, n = 120, seed = 3): Sample[] {
       case 'linear': {
         const cx = half ? 0.45 : -0.45;
         const cy = half ? -0.3 : 0.3;
-        out.push({ x: cx + noise(0.22), y: cy + noise(0.22), label: half as 0 | 1 });
+        out.push({
+          x: cx + noise(0.22),
+          y: cy + noise(0.22),
+          label: half as 0 | 1,
+        });
         break;
       }
       case 'xor': {
@@ -30,7 +34,11 @@ export function makeDataset(name: DatasetName, n = 120, seed = 3): Sample[] {
       case 'circle': {
         const a = rand() * Math.PI * 2;
         const r = half ? rand() * 0.38 : 0.62 + rand() * 0.3;
-        out.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, label: half as 0 | 1 });
+        out.push({
+          x: Math.cos(a) * r,
+          y: Math.sin(a) * r,
+          label: half as 0 | 1,
+        });
         break;
       }
       case 'moons': {

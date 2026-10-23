@@ -70,7 +70,10 @@ export function Marquee({
 
   return (
     <View
-      style={[styles.strip, { backgroundColor: background, transform: [{ rotate }] }]}
+      style={[
+        styles.strip,
+        { backgroundColor: background, transform: [{ rotate }] },
+      ]}
     >
       <Animated.View style={[styles.track, style]}>
         {row('a', true)}
