@@ -98,7 +98,6 @@ export function DescentSim({ width, tint }: SimProps) {
   // Drag the ball to choose a starting point.
   const place = (px: number) => reset(W0 + (px / width) * (W1 - W0));
   const pan = Gesture.Pan()
-    .minDistance(0)
     .activeOffsetX([-3, 3])
     .failOffsetY([-12, 12])
     .onUpdate(e => {

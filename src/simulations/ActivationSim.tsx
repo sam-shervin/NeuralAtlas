@@ -116,7 +116,6 @@ export function ActivationSim({ width, tint }: SimProps) {
 
   const setFromPx = (x: number) => setProbe(X0 + (x / width) * (X1 - X0));
   const pan = Gesture.Pan()
-    .minDistance(0)
     .activeOffsetX([-2, 2])
     .failOffsetY([-12, 12])
     .onBegin(e => {
